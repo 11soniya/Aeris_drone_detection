@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { ListFilter, Download, CheckCircle2, Circle, AlertCircle } from 'lucide-react';
+const operatorTypes=['target_selected','target_confirmed','target_rejected','target_released'];
+export default function EventLog({events,onExport}) {
+  const [filter,setFilter]=useState('all');
+  const filtered=events.filter(e=>filter==='all'||(filter==='operator'?operatorTypes.includes(e.type):e.type.startsWith('system')));
+  return <section className="panel event-panel" id="event-log"><div className="panel-title"><div><ListFilter size={16}/><h2>Activity log</h2><span className="count">{events.length}</span></div><div><select aria-label="Filter events" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All events</option><option value="operator">Operator actions</option><option value="system">System events</option></select><button className="text-button" onClick={onExport}><Download size={14}/>Export recent</button></div></div><div className="event-table"><div className="event-head"><span>TIME</span><span>EVENT</span><span>OBJECT</span><span>DETAILS</span></div>{filtered.length?filtered.slice(0,50).map(e=><div className="event-row" key={e.id}><time dateTime={e.timestamp}>{new Date(e.timestamp).toLocaleTimeString('en-GB')}</time><span className={e.type==='target_confirmed'?'teal':e.type.includes('lost')||e.type==='system_error'?'amber':''}>{e.type==='target_confirmed'?<CheckCircle2 size={13}/>:e.type.includes('lost')?<AlertCircle size={13}/>:<Circle size={8}/>} {e.type.replaceAll('_',' ')}</span><span className="event-object">{e.target_id?'DRN-'+String(e.target_id).padStart(2,'0'):'SYSTEM'}</span><span>{e.message}</span></div>):<div className="empty-events">No matching events yet.</div>}</div><div className="panel-note"><i className="tiny-dot teal"/>Persisted in SQLite<span className="push-right">Showing recent activity · local time</span></div></section>;
+}
+

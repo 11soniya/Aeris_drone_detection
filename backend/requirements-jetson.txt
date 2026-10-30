@@ -1,0 +1,9 @@
+# Install the matching NVIDIA torch/torchvision before the detector dependencies.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+numpy>=1.26,<2
+scipy>=1.11,<1.16
+opencv-python-headless>=4.10,<4.12
+python-multipart>=0.0.20,<1
+pydantic-settings>=2.7,<3
+

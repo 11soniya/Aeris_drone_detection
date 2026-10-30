@@ -1,0 +1,22 @@
+[Unit]
+Description=AERIS local drone observation service
+After=network.target
+
+[Service]
+Type=simple
+User=aeris
+Group=aeris
+WorkingDirectory=/opt/drone-monitor/backend
+ExecStart=/opt/drone-monitor/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/drone-monitor/backend/data
+# Add the service account to the video group for camera access.
+
+[Install]
+WantedBy=multi-user.target
+
